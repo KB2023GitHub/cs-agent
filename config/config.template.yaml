@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════════════
+# 智能客服系统配置模板
+# Smart Customer Service Configuration Template
+# ═══════════════════════════════════════════════════════════════
+
+# ─── LLM 配置 ──────────────────────────────────────────────────
+llm:
+  provider: "qwen"                    # 模型提供商: qwen / deepseek / openai
+  api_key: "your-api-key-here"        # 你的 API Key (必填)
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"  # API 端点
+  model_name: "qwen3.5-plus"          # 模型名称
+  temperature: 0.7                    # 生成温度 (0-2, 越低越确定)
+  max_tokens: 2048                    # 最大响应长度
+
+# ─── Embedding 配置 ────────────────────────────────────────────
+embedding:
+  model_name: "BAAI/bge-large-zh-v1.5"  # Embedding 模型
+  device: "cpu"                          # 运行设备: cpu / cuda / mps
+  normalize_embeddings: true             # 是否归一化向量
+
+# ─── Reranker 配置 ─────────────────────────────────────────────
+reranker:
+  model_name: "BAAI/bge-reranker-large"  # 精排模型
+  use_fp16: true                         # 是否使用半精度
+  relevance_threshold: 0.5               # 相关性阈值
+
+# ─── 文档分块配置 ──────────────────────────────────────────────
+chunking:
+  chunk_size: 512                        # 每块字符数
+  chunk_overlap: 64                      # 块重叠字符数
+
+# ─── 检索配置 ──────────────────────────────────────────────────
+retrieval:
+  top_k_dense: 20                        # Dense检索候选数
+  top_k_sparse: 20                       # BM25检索候选数
+  final_top_k: 5                         # 最终返回文档数
+  rrf_k: 60                              # RRF融合参数
+
+# ─── 向量数据库配置 ────────────────────────────────────────────
+vector_store:
+  type: "chromadb"                       # 向量数据库类型
+  persist_dir: "./data/chroma_db"        # 持久化目录
+  collection_name: "cs_knowledge_base"   # 集合名称
+
+# ─── 服务器配置 ────────────────────────────────────────────────
+server:
+  host: "0.0.0.0"                        # 监听地址
+  port: 8000                             # 端口号
+
+# ─── 智能客服信息 ──────────────────────────────────────────────
+agent:
+  company_name: "智能客服"                # 公司名称
+  agent_name: "小智"                     # 客服名称
+
+# ─── 开发调试配置 ──────────────────────────────────────────────
+# debug:
+#   log_level: "debug"                   # 日志级别
+#   show_sql: false                      # 显示SQL语句
+#   profiling: false                     # 性能分析

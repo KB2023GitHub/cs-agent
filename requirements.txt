@@ -1,0 +1,16 @@
+langchain>=0.3.0
+langchain-openai
+langchain-community
+langgraph>=0.2.0
+chromadb>=0.5.0
+fastapi>=0.115.0
+uvicorn[standard]
+python-multipart
+sentence-transformers>=2.2.0
+rank-bm25
+jieba
+pyyaml
+pydantic>=2.0
+pdfplumber
+python-docx
+docx2txt

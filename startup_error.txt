@@ -1,0 +1,8 @@
+Error: No module named 'langchain_huggingface'Traceback (most recent call last):
+  File "D:\AI\note\cs-agent\run2.py", line 8, in <module>
+    from backend.main import app
+  File "d:\AI\note\cs-agent\backend\main.py", line 25, in <module>
+    from backend.kb_manager import kb_manager
+  File "d:\AI\note\cs-agent\backend\kb_manager.py", line 13, in <module>
+    from langchain_huggingface import HuggingFaceEmbeddings
+ModuleNotFoundError: No module named 'langchain_huggingface'

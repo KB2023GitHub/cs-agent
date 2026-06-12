@@ -41,3 +41,13 @@ config/config.yaml
 # 前端依赖
 node_modules/
 dist/
+
+# 调试文件
+debug*.txt
+debug*.py
+test*.py
+*_debug*.txt
+*_debug*.py
+import_log.txt
+routes.txt
+startup_error.txt
